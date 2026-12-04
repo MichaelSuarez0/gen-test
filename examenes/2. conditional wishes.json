@@ -1,0 +1,245 @@
+{
+  "titulo": "Advanced English – Conditionals & Wishes",
+  "preguntas": [
+    {
+      "pregunta": "A: Are you going to take the job?\nB: Only if they ___ me a better salary.",
+      "opciones": [
+        "will offer",
+        "would offer",
+        "offer"
+      ],
+      "correcta": 2,
+      "explicacion": "En el primer condicional, después de «if» se usa presente simple, no «will».",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: I failed my driving test again.\nB: If I ___ you, I would take more lessons.",
+      "opciones": [
+        "am",
+        "were",
+        "would be"
+      ],
+      "correcta": 1,
+      "explicacion": "En el segundo condicional, para dar consejos se usa «If I were you».",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: Why are you so upset?\nB: I wish I ___ the exam yesterday.",
+      "opciones": [
+        "hadn’t failed",
+        "don’t fail",
+        "wouldn’t fail"
+      ],
+      "correcta": 0,
+      "explicacion": "Para lamentar algo del pasado se usa «wish + past perfect».",
+      "categoria": "Modales y condicionales",
+      "tema": "Wishes & Regrets"
+    },
+    {
+      "pregunta": "A: Can I leave early today?\nB: Not unless you ___ your report first.",
+      "opciones": [
+        "finished",
+        "finish",
+        "will finish"
+      ],
+      "correcta": 1,
+      "explicacion": "«Unless» va con presente simple cuando se habla del futuro.",
+      "categoria": "Oración y conectores",
+      "tema": "Linking words & Future clauses"
+    },
+    {
+      "pregunta": "A: What would you do if you won the lottery?\nB: I ___ travel the world.",
+      "opciones": [
+        "would",
+        "am",
+        "will"
+      ],
+      "correcta": 0,
+      "explicacion": "Segundo condicional: if + pasado simple, would + verbo.",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: The meeting was yesterday.\nB: ___ I known earlier, I would have prepared.",
+      "opciones": [
+        "Have",
+        "Had",
+        "If"
+      ],
+      "correcta": 1,
+      "explicacion": "Inversión formal del tercer condicional: «Had I known» equivale a «If I had known».",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: I’m afraid I can’t help you.\nB: If you ___ me earlier, I could have found someone else.",
+      "opciones": [
+        "had told",
+        "told",
+        "would tell"
+      ],
+      "correcta": 0,
+      "explicacion": "Tercer condicional: if + past perfect, could/would have + participio.",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: I’m not sure about the plan.\nB: I wish you ___ more positive.",
+      "opciones": [
+        "will be",
+        "were",
+        "are"
+      ],
+      "correcta": 1,
+      "explicacion": "«Wish + pasado» expresa un deseo sobre el presente.",
+      "categoria": "Modales y condicionales",
+      "tema": "Wishes & Regrets"
+    },
+    {
+      "pregunta": "A: What if it rains?\nB: We’ll cancel the picnic ___ it rains.",
+      "opciones": [
+        "if",
+        "unless",
+        "although"
+      ],
+      "correcta": 0,
+      "explicacion": "Primer condicional con «if» para una posibilidad futura.",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: Can I borrow your car?\nB: Sure, provided that you ___ it back by six.",
+      "opciones": [
+        "brought",
+        "will bring",
+        "bring"
+      ],
+      "correcta": 2,
+      "explicacion": "Después de «provided that» se usa presente simple.",
+      "categoria": "Oración y conectores",
+      "tema": "Linking words & Future clauses"
+    },
+    {
+      "pregunta": "A: Why do you keep the heating off?\nB: I wish it ___ so cold in here.",
+      "opciones": [
+        "isn’t",
+        "won’t be",
+        "weren’t"
+      ],
+      "correcta": 2,
+      "explicacion": "«Wish + pasado»; con «it» se acepta «were» en inglés formal.",
+      "categoria": "Modales y condicionales",
+      "tema": "Wishes & Regrets"
+    },
+    {
+      "pregunta": "A: He never stops talking.\nB: I wish he ___ stop interrupting me.",
+      "opciones": [
+        "would",
+        "will",
+        "had"
+      ],
+      "correcta": 0,
+      "explicacion": "«Wish + would» expresa molestia por un hábito ajeno.",
+      "categoria": "Modales y condicionales",
+      "tema": "Wishes & Regrets"
+    },
+    {
+      "pregunta": "A: What happens if you heat ice?\nB: If you heat ice, it ___.",
+      "opciones": [
+        "had melted",
+        "would melt",
+        "melts"
+      ],
+      "correcta": 2,
+      "explicacion": "Condicional cero: hechos generales, presente + presente.",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: Why are you so tired?\nB: If I ___ to bed earlier last night, I wouldn’t be so tired now.",
+      "opciones": [
+        "would go",
+        "had gone",
+        "went"
+      ],
+      "correcta": 1,
+      "explicacion": "Condicional mixto: past perfect + would + verbo.",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: Do you think she’ll come?\nB: If she ___ the invitation, she’ll come.",
+      "opciones": [
+        "will get",
+        "gets",
+        "would get"
+      ],
+      "correcta": 1,
+      "explicacion": "Primer condicional: if + presente, will + verbo.",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: We’re running out of time.\nB: It’s high time we ___ a decision.",
+      "opciones": [
+        "made",
+        "make",
+        "will make"
+      ],
+      "correcta": 0,
+      "explicacion": "«It’s high time + pasado simple» indica que ya deberíamos haberlo hecho.",
+      "categoria": "Modales y condicionales",
+      "tema": "Wishes & Regrets"
+    },
+    {
+      "pregunta": "A: Could you open a window?\nB: I’d rather you ___ smoke in here.",
+      "opciones": [
+        "don’t",
+        "didn’t",
+        "won’t"
+      ],
+      "correcta": 1,
+      "explicacion": "«Would rather + sujeto + pasado simple».",
+      "categoria": "Modales y condicionales",
+      "tema": "Wishes & Regrets"
+    },
+    {
+      "pregunta": "A: ___ you had the chance, would you move abroad?\nB: Yes, without a doubt.",
+      "opciones": [
+        "Unless",
+        "Although",
+        "Supposing"
+      ],
+      "correcta": 2,
+      "explicacion": "«Supposing» equivale a «if» en hipótesis.",
+      "categoria": "Modales y condicionales",
+      "tema": "Conditionals"
+    },
+    {
+      "pregunta": "A: Why did she resign?\nB: She wishes she ___ a different decision.",
+      "opciones": [
+        "made",
+        "would make",
+        "had made"
+      ],
+      "correcta": 2,
+      "explicacion": "«Wish + past perfect» expresa arrepentimiento por el pasado.",
+      "categoria": "Modales y condicionales",
+      "tema": "Wishes & Regrets"
+    },
+    {
+      "pregunta": "A: Will you be at the party?\nB: I will, ___ I finish work on time.",
+      "opciones": [
+        "as long as",
+        "otherwise",
+        "although"
+      ],
+      "correcta": 0,
+      "explicacion": "«As long as» significa «siempre que», con valor condicional.",
+      "categoria": "Oración y conectores",
+      "tema": "Linking words & Future clauses"
+    }
+  ]
+}

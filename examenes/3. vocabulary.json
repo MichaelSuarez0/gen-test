@@ -1,0 +1,245 @@
+{
+  "titulo": "Advanced English – Vocabulary & Collocations",
+  "preguntas": [
+    {
+      "pregunta": "A: How was the exam?\nB: It was a piece of ___.",
+      "opciones": [
+        "bread",
+        "cake",
+        "pie"
+      ],
+      "correcta": 1,
+      "explicacion": "«A piece of cake» significa algo muy fácil.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Did you finish the project?\nB: Not yet, I’m ___ behind schedule.",
+      "opciones": [
+        "running",
+        "going",
+        "making"
+      ],
+      "correcta": 0,
+      "explicacion": "«Run behind schedule» significa ir con retraso.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: She always gets what she wants.\nB: Yes, she has the boss wrapped around her little ___.",
+      "opciones": [
+        "thumb",
+        "hand",
+        "finger"
+      ],
+      "correcta": 2,
+      "explicacion": "«Wrap someone around your little finger» es manipular a alguien con facilidad.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: I can’t decide which one to buy.\nB: It’s up to you, but I’d ___ for the blue one.",
+      "opciones": [
+        "go",
+        "run",
+        "get"
+      ],
+      "correcta": 0,
+      "explicacion": "«Go for» significa elegir u optar por algo.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Why is he so angry?\nB: He didn’t ___ the news well.",
+      "opciones": [
+        "take",
+        "bring",
+        "make"
+      ],
+      "correcta": 0,
+      "explicacion": "«Take the news well/badly» es la colocación natural.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Is the report ready?\nB: Almost. I just need to ___ the finishing touches.",
+      "opciones": [
+        "make",
+        "put",
+        "do"
+      ],
+      "correcta": 1,
+      "explicacion": "«Put the finishing touches on/to» es la expresión fija.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Did you get the job?\nB: No, I didn’t ___ the cut.",
+      "opciones": [
+        "take",
+        "do",
+        "make"
+      ],
+      "correcta": 2,
+      "explicacion": "«Make the cut» significa pasar la selección.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: How’s your new boss?\nB: Great. We really ___ it off straight away.",
+      "opciones": [
+        "hit",
+        "got",
+        "took"
+      ],
+      "correcta": 0,
+      "explicacion": "«Hit it off» significa llevarse muy bien desde el principio.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Why was the event cancelled?\nB: Because of the weather, everything was ___ off.",
+      "opciones": [
+        "called",
+        "taken",
+        "turned"
+      ],
+      "correcta": 0,
+      "explicacion": "«Call off» significa cancelar.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Are you sure about this?\nB: Absolutely. I’ve given it a lot of ___.",
+      "opciones": [
+        "think",
+        "thought",
+        "thinking"
+      ],
+      "correcta": 1,
+      "explicacion": "«Give something thought» significa reflexionarlo con cuidado.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Did you hear about the merger?\nB: Yes, it’s the ___ of the town.",
+      "opciones": [
+        "talk",
+        "chat",
+        "speech"
+      ],
+      "correcta": 0,
+      "explicacion": "«The talk of the town» es de lo que todo el mundo habla.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Why do you look so happy?\nB: I’m over the ___! I just got promoted.",
+      "opciones": [
+        "sky",
+        "moon",
+        "sun"
+      ],
+      "correcta": 1,
+      "explicacion": "«Over the moon» significa estar eufórico.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Can you keep a secret?\nB: Of course, I won’t ___ a word.",
+      "opciones": [
+        "say",
+        "breathe",
+        "speak"
+      ],
+      "correcta": 1,
+      "explicacion": "«Not breathe a word» significa no decir nada a nadie.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Did you two argue?\nB: Yes, and I’m waiting for him to ___ the first move.",
+      "opciones": [
+        "do",
+        "take",
+        "make"
+      ],
+      "correcta": 2,
+      "explicacion": "«Make the first move» significa dar el primer paso.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: I’m not sure this will work.\nB: Let’s give it a ___ anyway.",
+      "opciones": [
+        "hit",
+        "kick",
+        "go"
+      ],
+      "correcta": 2,
+      "explicacion": "«Give it a go» significa intentarlo.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: What do you think of the new policy?\nB: I’m in two ___ about it, to be honest.",
+      "opciones": [
+        "hearts",
+        "minds",
+        "heads"
+      ],
+      "correcta": 1,
+      "explicacion": "«Be in two minds» significa estar indeciso.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: How long will it take?\nB: Don’t worry, we’ll be done in no ___.",
+      "opciones": [
+        "hurry",
+        "time",
+        "minute"
+      ],
+      "correcta": 1,
+      "explicacion": "«In no time» significa muy rápido.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: He forgot my birthday again!\nB: That’s the last ___. I’m done.",
+      "opciones": [
+        "straw",
+        "stick",
+        "leaf"
+      ],
+      "correcta": 0,
+      "explicacion": "«The last straw» es lo que colma el vaso.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Why do you want to change careers?\nB: I’d like a fresh ___.",
+      "opciones": [
+        "sheet",
+        "dawn",
+        "start"
+      ],
+      "correcta": 2,
+      "explicacion": "«A fresh start» significa un nuevo comienzo.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    },
+    {
+      "pregunta": "A: Nobody wants to talk about the budget.\nB: Right, it’s the ___ in the room.",
+      "opciones": [
+        "giant",
+        "mammoth",
+        "elephant"
+      ],
+      "correcta": 2,
+      "explicacion": "«The elephant in the room» es el tema obvio que todos evitan.",
+      "categoria": "Léxico",
+      "tema": "Vocabulary & Collocations"
+    }
+  ]
+}
