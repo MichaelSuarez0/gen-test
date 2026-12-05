@@ -635,6 +635,22 @@
             $("tEx").classList.toggle("on", tab === "ex");
             $("tRes").classList.toggle("on", tab === "hist");
         }
+        // Mezcla aleatoria (Fisher-Yates) para que el orden cambie en cada render.
+        function shuffle(list) {
+            const a = list.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        // Baraja las opciones y recoloca el índice de la correcta.
+        function shuffleOptions(q) {
+            const items = q.opciones.map((text, i) => ({ text, ok: i === q.c }));
+            const mixed = shuffle(items);
+            q.opciones = mixed.map(x => x.text);
+            q.c = mixed.findIndex(x => x.ok);
+        }
         function idx(c, n) {
             if (typeof c === "number") return c;
             if (typeof c === "string") {
@@ -659,6 +675,8 @@
         }
         function render() {
             score = 0; corrected = false;
+            exam.preguntas = shuffle(exam.preguntas);
+            exam.preguntas.forEach(shuffleOptions);
             picks = []; opts = []; exps = []; tags = [];
             $("title").textContent = exam.titulo;
             $("bar").style.width = "0";
