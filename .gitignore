@@ -1,2 +1,5 @@
-*.zip
-*drive*
+/target
+/dist
+
+*.zip*
+drive-download-20261204T020450Z-1-001

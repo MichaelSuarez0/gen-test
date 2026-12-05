@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Generador de exámenes</title>
+    <style>
+        :root {
+            --bg: #fafaf7;
+            --fg: #1d1d1b;
+            --mut: #6b6b66;
+            --card: #fff;
+            --bd: #dcdcd4;
+            --ac: #2f5bd8;
+            --ok: #1f7a45;
+            --okbg: #e4f4ea;
+            --no: #b3261e;
+            --nobg: #fbe8e6;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #17181a;
+                --fg: #ececea;
+                --mut: #9a9a94;
+                --card: #222326;
+                --bd: #38393d;
+                --ac: #7d9cff;
+                --ok: #6fd49a;
+                --okbg: #17301f;
+                --no: #ff8f86;
+                --nobg: #3a1c19
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #17181a;
+            --fg: #ececea;
+            --mut: #9a9a94;
+            --card: #222326;
+            --bd: #38393d;
+            --ac: #7d9cff;
+            --ok: #6fd49a;
+            --okbg: #17301f;
+            --no: #ff8f86;
+            --nobg: #3a1c19
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px 16px 60px
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin: 0 0 4px
+        }
+
+        .sub {
+            color: var(--mut);
+            margin: 0 0 16px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px
+        }
+
+        .tabs button,
+        .btn {
+            font: inherit;
+            border: 1px solid var(--bd);
+            background: var(--card);
+            color: var(--fg);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .tabs button.on,
+        .btn.pri {
+            background: var(--ac);
+            border-color: var(--ac);
+            color: #fff
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px
+        }
+
+        .file-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none
+        }
+
+        code {
+            font: .9em ui-monospace, Menlo, Consolas, monospace
+        }
+
+        .list {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            font: inherit;
+            color: var(--fg);
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 12px 14px;
+            cursor: pointer
+        }
+
+        .item:hover {
+            border-color: var(--ac)
+        }
+
+        .item small {
+            display: block;
+            color: var(--mut);
+            font-size: .85rem
+        }
+
+        .open {
+            color: var(--mut);
+            white-space: nowrap
+        }
+
+        details.paste {
+            margin-top: 16px;
+            border-top: 1px solid var(--bd);
+            padding-top: 12px
+        }
+
+        details.paste summary {
+            cursor: pointer;
+            color: var(--mut);
+            font-size: .92rem
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 220px;
+            margin-top: 12px;
+            font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace;
+            background: var(--card);
+            color: var(--fg);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 12px;
+            resize: vertical
+        }
+
+        .err {
+            color: var(--no);
+            margin: 8px 0;
+            min-height: 1.2em
+        }
+
+        .bar {
+            height: 6px;
+            background: var(--bd);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 16px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--ac);
+            transition: width .25s
+        }
+
+        .q {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px
+        }
+
+        .q p {
+            margin: 0 0 10px;
+            font-weight: 600;
+            white-space: pre-line
+        }
+
+        .opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            font: inherit;
+            color: var(--fg);
+            background: transparent;
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            cursor: pointer
+        }
+
+        .opt:hover:not(:disabled) {
+            border-color: var(--ac)
+        }
+
+        .opt.sel {
+            border-color: var(--ac);
+            color: var(--ac);
+            font-weight: 600
+        }
+
+        .opt:disabled {
+            cursor: default
+        }
+
+        .opt.ok {
+            background: var(--okbg);
+            border-color: var(--ok);
+            color: var(--ok)
+        }
+
+        .opt.no {
+            background: var(--nobg);
+            border-color: var(--no);
+            color: var(--no)
+        }
+
+        .exp {
+            margin-top: 10px;
+            color: var(--mut);
+            font-size: .92rem
+        }
+
+        .tag {
+            margin-top: 10px;
+            color: var(--mut);
+            font-size: .78rem;
+            letter-spacing: .04em;
+            text-transform: uppercase
+        }
+
+        .stats {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--bd);
+            text-align: left
+        }
+
+        .stats h2 {
+            font-size: 1rem;
+            margin: 0 0 6px
+        }
+
+        .stats-sum {
+            margin: 0 0 14px;
+            color: var(--mut);
+            font-size: .9rem
+        }
+
+        .stat {
+            margin-bottom: 14px
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: .92rem;
+            font-weight: 600
+        }
+
+        .stat-top span:last-child {
+            color: var(--mut);
+            font-weight: 400;
+            white-space: nowrap
+        }
+
+        .bar.mini {
+            height: 4px;
+            margin: 6px 0 0
+        }
+
+        .subs {
+            margin-top: 6px;
+            color: var(--mut);
+            font-size: .82rem;
+            line-height: 1.5
+        }
+
+        .res {
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 20px
+        }
+
+        .res b {
+            font-size: 2.2rem;
+            display: block
+        }
+
+        .item.static {
+            cursor: default
+        }
+
+        .item.static:hover {
+            border-color: var(--bd)
+        }
+
+        .item .del {
+            font: inherit;
+            line-height: 1;
+            color: var(--mut);
+            background: transparent;
+            border: 1px solid var(--bd);
+            border-radius: 6px;
+            padding: 5px 8px;
+            cursor: pointer
+        }
+
+        .item .del:hover {
+            color: var(--no);
+            border-color: var(--no)
+        }
+
+        .hide {
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1 id="title">Generador de exámenes</h1>
+        <p class="sub">Tus exámenes de «examenes» aparecen solos al abrir esta página. Selecciona uno para empezar.</p>
+        <div class="tabs">
+            <button id="tEd" class="on">1. Exámenes</button>
+            <button id="tEx">2. Examen</button>
+            <button id="tRes">3. Resultados</button>
+        </div>
+
+        <section id="ed">
+            <div class="row">
+                <button class="btn pri" id="pickDir">Vincular carpeta /examenes</button>
+                <button class="btn" id="pickFiles">Elegir archivos .json</button>
+            </div>
+            <input type="file" id="dirInput" class="file-input" webkitdirectory directory multiple>
+            <input type="file" id="fileInput" class="file-input" accept=".json,application/json" multiple>
+            <p class="sub" id="status">Aún no hay exámenes cargados.</p>
+            <div class="list" id="list"></div>
+            <p class="sub">Con «Vincular carpeta» la app lee todos los <code>.json</code> de /examenes y los nuevos aparecen solos al recargar. Si tu navegador no lo permite, usa «Elegir archivos».</p>
+
+            <details class="paste" id="paste">
+                <summary>Pegar JSON manualmente</summary>
+                <textarea id="json" spellcheck="false" placeholder='{ "titulo": "...", "preguntas": [ ... ] }'></textarea>
+                <div class="err" id="err"></div>
+                <button class="btn" id="loadJson">Cargar JSON pegado</button>
+            </details>
+        </section>
+
+        <section id="ex" class="hide">
+            <div class="bar"><i id="bar"></i></div>
+            <div id="qs"></div>
+            <p><button class="btn pri" id="check" disabled>Corregir examen</button></p>
+            <div id="res" class="res hide"></div>
+            <p><button class="btn" id="again">Reintentar</button></p>
+        </section>
+
+        <section id="hist" class="hide">
+            <p class="sub" id="histStatus">Aún no has terminado ningún examen.</p>
+            <div class="list" id="histList"></div>
+            <div class="row" style="margin-top:12px">
+                <button class="btn" id="exportHist">Exportar JSON</button>
+                <button class="btn" id="clearHist">Borrar historial</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="examenes/datos.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        const STORE = "gen-test:examenes";
+        const STORE_RES = "gen-test:resultados";
+        let exam = null, examKey = "", score = 0, corrected = false;
+        let picks = [], opts = [], exps = [], tags = [];
+        // Los exámenes de datos.js más los que hayas elegido con el botón.
+        let files = { ...readStore(), ...(window.EXAMENES || {}) };
+
+        function readStore() {
+            try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
+        }
+        function persist() {
+            try { localStorage.setItem(STORE, JSON.stringify(files)); } catch (e) { }
+        }
+        // Historial de resultados (se guarda en este navegador).
+        function readResults() {
+            try {
+                const r = JSON.parse(localStorage.getItem(STORE_RES));
+                return Array.isArray(r) ? r : [];
+            } catch (e) { return []; }
+        }
+        function writeResults(list) {
+            try { localStorage.setItem(STORE_RES, JSON.stringify(list.slice(0, 200))); } catch (e) { }
+        }
+        function saveResult(entry) {
+            const list = readResults();
+            list.unshift(entry);
+            writeResults(list);
+            renderResults();
+        }
+        function removeResult(id) {
+            writeResults(readResults().filter(r => r.id !== id));
+            renderResults();
+        }
+        function fmtDate(iso) {
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return "";
+            return d.toLocaleString("es", {
+                day: "numeric", month: "short", year: "numeric",
+                hour: "2-digit", minute: "2-digit"
+            });
+        }
+        function renderResults() {
+            const list = readResults();
+            const box = $("histList");
+            box.textContent = "";
+            $("histStatus").textContent = list.length
+                ? list.length + " resultado(s) guardado(s) en este navegador."
+                : "Aún no has terminado ningún examen.";
+            list.forEach(r => {
+                const row = document.createElement("div");
+                row.className = "item static";
+                const info = document.createElement("span");
+                const strong = document.createElement("strong");
+                strong.textContent = r.titulo || "Examen";
+                const small = document.createElement("small");
+                small.textContent = (r.archivo ? r.archivo + " · " : "") + fmtDate(r.fecha);
+                info.append(strong, small);
+                const right = document.createElement("span");
+                right.className = "open";
+                right.textContent = r.aciertos + "/" + r.total + " · " + r.pct + "%";
+                const del = document.createElement("button");
+                del.className = "del";
+                del.textContent = "✕";
+                del.title = "Eliminar este resultado";
+                del.onclick = () => removeResult(r.id);
+                row.append(info, right, del);
+                box.appendChild(row);
+            });
+            $("exportHist").disabled = !list.length;
+            $("clearHist").disabled = !list.length;
+        }
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open("gen-test-fs", 1);
+                req.onupgradeneeded = () => req.result.createObjectStore("handles");
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        async function saveDirHandle(handle) {
+            const db = await openDB();
+            await new Promise((resolve, reject) => {
+                const tx = db.transaction("handles", "readwrite");
+                tx.objectStore("handles").put(handle, "examenes");
+                tx.oncomplete = resolve;
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+        async function getDirHandle() {
+            try {
+                const db = await openDB();
+                return await new Promise((resolve, reject) => {
+                    const req = db.transaction("handles", "readonly").objectStore("handles").get("examenes");
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (e) { return null; }
+        }
+        function meta(name, data) {
+            try {
+                const d = typeof data === "string" ? JSON.parse(data) : data;
+                const list = Array.isArray(d) ? d : d.preguntas;
+                return {
+                    title: d && d.titulo || name.replace(/\.json$/i, "").replace(/[-_]/g, " "),
+                    count: Array.isArray(list) ? list.length : 0
+                };
+            } catch (e) { return { title: name, count: 0 }; }
+        }
+        function listFiles() {
+            const box = $("list");
+            box.textContent = "";
+            const names = Object.keys(files).sort((a, b) => a.localeCompare(b, "es"));
+            if (!names.length) {
+                const p = document.createElement("p");
+                p.className = "sub";
+                p.textContent = "Pulsa «Elegir carpeta /examenes» (o «Elegir archivos .json») para empezar.";
+                box.appendChild(p);
+                return;
+            }
+            names.forEach(name => {
+                const m = meta(name, files[name]);
+                const btn = document.createElement("button");
+                btn.className = "item";
+                const info = document.createElement("span");
+                const strong = document.createElement("strong");
+                strong.textContent = m.title;
+                const small = document.createElement("small");
+                small.textContent = name + " · " + m.count + " preguntas";
+                info.append(strong, small);
+                const go = document.createElement("span");
+                go.className = "open";
+                go.textContent = "Abrir ›";
+                btn.append(info, go);
+                btn.onclick = () => start(files[name], name);
+                box.appendChild(btn);
+            });
+            $("status").textContent = names.length + " examen(es) disponibles.";
+        }
+        function readText(file) {
+            if (typeof file.text === "function") return file.text();
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve(r.result);
+                r.onerror = () => reject(r.error);
+                r.readAsText(file);
+            });
+        }
+        async function addFiles(input) {
+            const picked = Array.from(input.files || []).filter(f => /\.json$/i.test(f.name));
+            let ok = 0;
+            const bad = [];
+            for (const f of picked) {
+                try {
+                    const text = await readText(f);
+                    JSON.parse(text);
+                    files[f.name] = text;
+                    ok++;
+                } catch (e) { bad.push(f.name); }
+            }
+            persist();
+            listFiles();
+            $("status").textContent =
+                (ok ? ok + " archivo(s) añadidos. " : "") +
+                (bad.length ? "JSON inválido: " + bad.join(", ") : "") +
+                (!picked.length ? "No se encontraron archivos .json." : "");
+        }
+        async function loadFromDir(dir, auto) {
+            let ok = 0;
+            const bad = [];
+            try {
+                for await (const entry of dir.values()) {
+                    if (entry.kind !== "file" || !/\.json$/i.test(entry.name)) continue;
+                    try {
+                        const text = await readText(await entry.getFile());
+                        JSON.parse(text);
+                        files[entry.name] = text;
+                        ok++;
+                    } catch (e) { bad.push(entry.name); }
+                }
+            } catch (e) {
+                $("status").textContent = "No se pudo leer la carpeta: " + e.message;
+                return;
+            }
+            persist();
+            listFiles();
+            $("status").textContent =
+                (auto ? "Carpeta vinculada. " : "") + ok + " examen(es) cargados de la carpeta." +
+                (bad.length ? " Con errores: " + bad.join(", ") : "");
+        }
+        async function pickFolder() {
+            if (!window.showDirectoryPicker) { $("dirInput").click(); return; }
+            const saved = await getDirHandle();
+            if (saved) {
+                try {
+                    let perm = await saved.queryPermission({ mode: "read" });
+                    if (perm !== "granted") perm = await saved.requestPermission({ mode: "read" });
+                    if (perm === "granted") { await loadFromDir(saved, true); return; }
+                } catch (e) { }
+            }
+            try {
+                const dir = await window.showDirectoryPicker({ id: "examenes", mode: "read" });
+                try { await saveDirHandle(dir); } catch (e) { }
+                await loadFromDir(dir, true);
+            } catch (e) {
+                if (e.name !== "AbortError") $("status").textContent = "No se pudo abrir la carpeta: " + e.message;
+            }
+        }
+        function show(tab) {
+            $("ed").classList.toggle("hide", tab !== "ed");
+            $("ex").classList.toggle("hide", tab !== "ex");
+            $("hist").classList.toggle("hide", tab !== "hist");
+            $("tEd").classList.toggle("on", tab === "ed");
+            $("tEx").classList.toggle("on", tab === "ex");
+            $("tRes").classList.toggle("on", tab === "hist");
+        }
+        function idx(c, n) {
+            if (typeof c === "number") return c;
+            if (typeof c === "string") {
+                const i = "abcdefghij".indexOf(c.trim().toLowerCase());
+                if (i >= 0 && i < n) return i;
+            }
+            return -1;
+        }
+        function parse(data) {
+            let d;
+            if (typeof data === "string") {
+                try { d = JSON.parse(data); } catch (e) { throw new Error("JSON inválido: " + e.message); }
+            } else d = data;
+            const list = Array.isArray(d) ? d : d.preguntas;
+            if (!Array.isArray(list) || !list.length) throw new Error("Falta la lista «preguntas».");
+            list.forEach((q, i) => {
+                if (!q.pregunta || !Array.isArray(q.opciones) || q.opciones.length < 2) throw new Error("Pregunta " + (i + 1) + ": revisa «pregunta» y «opciones».");
+                q.c = idx(q.correcta, q.opciones.length);
+                if (q.c < 0 || q.c >= q.opciones.length) throw new Error("Pregunta " + (i + 1) + ": «correcta» no es válida (usa 0, 1, 2 o a, b, c).");
+            });
+            return { titulo: d.titulo || "Examen", preguntas: list };
+        }
+        function render() {
+            score = 0; corrected = false;
+            picks = []; opts = []; exps = []; tags = [];
+            $("title").textContent = exam.titulo;
+            $("bar").style.width = "0";
+            $("res").classList.add("hide");
+            $("check").classList.remove("hide");
+            $("check").disabled = true;
+            const box = $("qs"); box.textContent = "";
+            exam.preguntas.forEach((q, qi) => {
+                const card = document.createElement("div"); card.className = "q";
+                const p = document.createElement("p"); p.textContent = (qi + 1) + ". " + q.pregunta; card.appendChild(p);
+                const exp = document.createElement("div"); exp.className = "exp hide";
+                const tag = document.createElement("div"); tag.className = "tag hide";
+                if (q.tema) tag.textContent = (q.categoria ? q.categoria + " › " : "") + q.tema;
+                picks.push(-1);
+                exps.push(exp);
+                tags.push(q.tema ? tag : null);
+                const btns = q.opciones.map((o, oi) => {
+                    const b = document.createElement("button"); b.className = "opt";
+                    b.textContent = "abcdefghij"[oi].toUpperCase() + ") " + o;
+                    b.onclick = () => {
+                        if (corrected) return;
+                        picks[qi] = oi;
+                        btns.forEach(x => x.classList.toggle("sel", x === b));
+                        updateProgress();
+                    };
+                    card.appendChild(b); return b;
+                });
+                opts.push(btns);
+                card.appendChild(exp);
+                if (tags[qi]) card.appendChild(tags[qi]);
+                box.appendChild(card);
+            });
+            updateProgress();
+        }
+        function updateProgress() {
+            const n = exam.preguntas.length;
+            const done = picks.filter(i => i >= 0).length;
+            $("bar").style.width = (done / n * 100) + "%";
+            $("check").disabled = done !== n;
+            $("check").textContent = "Corregir examen (" + done + "/" + n + ")";
+        }
+        function correct() {
+            if (corrected) return;
+            corrected = true;
+            score = 0;
+            exam.preguntas.forEach((q, qi) => {
+                const chosen = picks[qi];
+                const btns = opts[qi];
+                btns.forEach(x => x.disabled = true);
+                btns[q.c].classList.add("ok");
+                if (chosen === q.c) score++;
+                else if (chosen >= 0) btns[chosen].classList.add("no");
+                const exp = exps[qi];
+                exp.textContent = (chosen === q.c ? "✔ Correcto. " : "✘ Incorrecto. ") + (q.explicacion || "");
+                exp.classList.remove("hide");
+                if (tags[qi]) tags[qi].classList.remove("hide");
+            });
+            $("check").classList.add("hide");
+            finish();
+        }
+        function buildStats() {
+            const cats = new Map();
+            exam.preguntas.forEach((q, i) => {
+                const cat = q.categoria || "General";
+                const tema = q.tema || "General";
+                const ok = picks[i] === q.c ? 1 : 0;
+                if (!cats.has(cat)) cats.set(cat, { ok: 0, total: 0, temas: new Map() });
+                const c = cats.get(cat);
+                c.total++; c.ok += ok;
+                if (!c.temas.has(tema)) c.temas.set(tema, { ok: 0, total: 0 });
+                const t = c.temas.get(tema);
+                t.total++; t.ok += ok;
+            });
+            return Array.from(cats, ([name, c]) => ({
+                name,
+                ok: c.ok,
+                total: c.total,
+                pct: Math.round(c.ok / c.total * 100),
+                temas: Array.from(c.temas, ([tname, t]) => ({
+                    name: tname,
+                    ok: t.ok,
+                    total: t.total,
+                    pct: Math.round(t.ok / t.total * 100)
+                })).sort((a, b) => a.pct - b.pct || b.total - a.total)
+            })).sort((a, b) => a.pct - b.pct || b.total - a.total);
+        }
+        function finish() {
+            const n = exam.preguntas.length, pct = Math.round(score / n * 100);
+            const r = $("res"); r.textContent = "";
+            const scoreLine = document.createElement("b"); scoreLine.textContent = score + " / " + n;
+            const pctLine = document.createElement("span"); pctLine.textContent = pct + "% de aciertos";
+            r.append(scoreLine, pctLine);
+            const stats = buildStats();
+            if (stats.length) {
+                const box = document.createElement("div"); box.className = "stats";
+                const h = document.createElement("h2"); h.textContent = "Por categoría";
+                box.appendChild(h);
+                if (stats.length > 1) {
+                    const best = stats[stats.length - 1], worst = stats[0];
+                    const sum = document.createElement("p"); sum.className = "stats-sum";
+                    const bestB = document.createElement("b");
+                    bestB.textContent = best.name + " (" + best.pct + "%)";
+                    const worstB = document.createElement("b");
+                    worstB.textContent = worst.name + " (" + worst.pct + "%)";
+                    sum.append("Mejor: ", bestB, " · A reforzar: ", worstB);
+                    box.appendChild(sum);
+                }
+                stats.forEach(c => {
+                    const row = document.createElement("div"); row.className = "stat";
+                    const top = document.createElement("div"); top.className = "stat-top";
+                    const name = document.createElement("span"); name.textContent = c.name;
+                    const val = document.createElement("span"); val.textContent = c.ok + "/" + c.total + " · " + c.pct + "%";
+                    top.append(name, val);
+                    const bar = document.createElement("div"); bar.className = "bar mini";
+                    const fill = document.createElement("i");
+                    fill.style.width = c.pct + "%";
+                    fill.style.background = c.pct >= 70 ? "var(--ok)" : c.pct >= 40 ? "var(--ac)" : "var(--no)";
+                    bar.appendChild(fill);
+                    const subs = document.createElement("div"); subs.className = "subs";
+                    subs.textContent = c.temas.map(sub => sub.name + " " + sub.ok + "/" + sub.total).join(" · ");
+                    row.append(top, bar, subs);
+                    box.appendChild(row);
+                });
+                const flat = [];
+                stats.forEach(c => c.temas.forEach(t => flat.push(t)));
+                flat.sort((a, b) => a.pct - b.pct || b.total - a.total);
+                const weak = flat.filter(t => t.pct < 100).slice(0, 3);
+                if (weak.length) {
+                    const weakTitle = document.createElement("h2");
+                    weakTitle.textContent = "Temas a reforzar";
+                    const weakLine = document.createElement("p");
+                    weakLine.className = "stats-sum";
+                    weakLine.textContent = weak.map(t => t.name + " (" + t.ok + "/" + t.total + ")").join(" · ");
+                    box.append(weakTitle, weakLine);
+                }
+                r.appendChild(box);
+            }
+            r.classList.remove("hide");
+            saveResult({
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+                titulo: exam.titulo,
+                archivo: examKey,
+                aciertos: score,
+                total: n,
+                pct: pct,
+                fecha: new Date().toISOString()
+            });
+            r.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        function start(text, key) {
+            try {
+                exam = parse(text);
+                examKey = key || "";
+                $("err").textContent = "";
+                render();
+                show("ex");
+                window.scrollTo(0, 0);
+            } catch (e) {
+                $("err").textContent = e.message;
+                $("paste").open = true;
+                show("ed");
+            }
+        }
+
+        if (!window.showDirectoryPicker && !("webkitdirectory" in $("dirInput"))) $("pickDir").classList.add("hide");
+        $("pickDir").onclick = pickFolder;
+        $("pickFiles").onclick = () => $("fileInput").click();
+        $("dirInput").onchange = async e => { await addFiles(e.target); e.target.value = ""; };
+        $("fileInput").onchange = async e => { await addFiles(e.target); e.target.value = ""; };
+        $("loadJson").onclick = () => start($("json").value);
+        $("check").onclick = correct;
+        $("again").onclick = () => { render(); window.scrollTo(0, 0); };
+        $("tEd").onclick = () => show("ed");
+        $("tEx").onclick = () => exam ? show("ex") : show("ed");
+        $("tRes").onclick = () => show("hist");
+        $("clearHist").onclick = () => {
+            if (!readResults().length) return;
+            if (!confirm("¿Borrar todo el historial de resultados?")) return;
+            try { localStorage.removeItem(STORE_RES); } catch (e) { }
+            renderResults();
+        };
+        $("exportHist").onclick = () => {
+            const data = readResults();
+            if (!data.length) return;
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "resultados.json";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        };
+
+        // Migración del JSON guardado por la versión anterior (si existiera).
+        try {
+            const old = localStorage.getItem("examen-json");
+            if (old && !Object.keys(files).length) {
+                files["examen-guardado.json"] = old;
+                localStorage.removeItem("examen-json");
+                persist();
+            }
+        } catch (e) { }
+        listFiles();
+        renderResults();
+        (async () => {
+            const handle = await getDirHandle();
+            if (!handle) return;
+            try {
+                if ((await handle.queryPermission({ mode: "read" })) === "granted") {
+                    await loadFromDir(handle, true);
+                } else {
+                    $("status").textContent = "Carpeta ya vinculada. Pulsa «Vincular carpeta /examenes» para recargarla.";
+                }
+            } catch (e) { }
+        })();
+    </script>
+</body>
+
+</html>
