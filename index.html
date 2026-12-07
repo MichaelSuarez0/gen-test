@@ -461,6 +461,22 @@
                 hour: "2-digit", minute: "2-digit"
             });
         }
+        // fecha en yyyymmdd para el nombre del archivo de resultados.
+        function fmtFileDate(value) {
+            const d = new Date(value);
+            if (isNaN(d.getTime())) return "";
+            return d.getFullYear()
+                + String(d.getMonth() + 1).padStart(2, "0")
+                + String(d.getDate()).padStart(2, "0");
+        }
+        // nombre de archivo seguro con el título del examen.
+        function safeFilePart(s) {
+            return String(s || "")
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "_")
+                .replace(/^_+|_+$/g, "") || "resultados";
+        }
         function renderResults() {
             const list = readResults();
             const box = $("histList");
@@ -864,7 +880,10 @@
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(blob);
-            a.download = "resultados.json";
+            const ultimo = data[0];
+            const titulo = (ultimo && ultimo.titulo) || (exam && exam.titulo) || "resultados";
+            const fecha = fmtFileDate(ultimo && ultimo.fecha) || fmtFileDate(new Date());
+            a.download = safeFilePart(titulo) + "_" + fecha + ".json";
             a.click();
             setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         };
