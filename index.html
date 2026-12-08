@@ -224,6 +224,26 @@
             white-space: pre-line
         }
 
+        .lectura {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px
+        }
+
+        .lectura summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .lectura-texto {
+            margin-top: 10px;
+            line-height: 1.55;
+            font-size: .95rem;
+            white-space: pre-line
+        }
+
         .opt {
             display: block;
             width: 100%;
@@ -687,7 +707,12 @@
                 q.c = idx(q.correcta, q.opciones.length);
                 if (q.c < 0 || q.c >= q.opciones.length) throw new Error("Pregunta " + (i + 1) + ": «correcta» no es válida (usa 0, 1, 2 o a, b, c).");
             });
-            return { titulo: d.titulo || "Examen", preguntas: list };
+            return {
+                titulo: d.titulo || "Examen",
+                lectura: d.lectura || "",
+                tituloLectura: d.tituloLectura || "",
+                preguntas: list
+            };
         }
         function render() {
             score = 0; corrected = false;
@@ -700,6 +725,18 @@
             $("check").classList.remove("hide");
             $("check").disabled = true;
             const box = $("qs"); box.textContent = "";
+            if (exam.lectura) {
+                const lectura = document.createElement("details");
+                lectura.className = "lectura";
+                lectura.open = true;
+                const summary = document.createElement("summary");
+                summary.textContent = exam.tituloLectura || "Texto de lectura";
+                const texto = document.createElement("div");
+                texto.className = "lectura-texto";
+                texto.textContent = exam.lectura;
+                lectura.append(summary, texto);
+                box.appendChild(lectura);
+            }
             exam.preguntas.forEach((q, qi) => {
                 const card = document.createElement("div"); card.className = "q";
                 const p = document.createElement("p"); p.textContent = (qi + 1) + ". " + q.pregunta; card.appendChild(p);

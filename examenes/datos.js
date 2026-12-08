@@ -922,5 +922,612 @@ window.EXAMENES = {
                 "tema": "Gerunds & Infinitives"
             }
         ]
+    },
+    "5. simulacro catolica.json": {
+        "titulo": "Simulacro tipo Católica – Inglés (50 preguntas)",
+        "tituloLectura": "GOLD FEVER – Texto de lectura",
+        "lectura": "GOLD FEVER\n\nIn 1848, when gold was discovered in California, John Sutter was already one of the wealthiest people in the state. By 1850, he was a ruined man.\n\nA Private Empire\nSutter was a Swiss immigrant who came to California in 1839, intent on building his own private empire. At that time, the state was a distant outpost that only a handful of Americans had seen. San Francisco had just a few hundred residents. Sutter built a fort, and soon he had 12,000 head of cattle and hundreds of workers. By the mid-1840s, more and more Americans were trickling into California by wagon and ship. Sutter welcomed the newcomers; he saw them as subjects for his new kingdom. But he had no idea that the trickle would become a flood, a deluge of humanity that would destroy his dream.\n\nDiscovery\nAt the beginning of 1848, Sutter sent James Marshall and about 20 men to the American River to build a sawmill. It was nearly complete when a glint of something caught Marshall’s eye. Later he wrote, “I reached my hand down and picked it up; it made my heart thump, for I was certain it was gold. The piece was about half the size and shape of a pea. Then I saw another.”\n\nThe Forty-Niners\nBy the end of the year, whispers of a gold strike had drifted eastward across the country — but few Easterners believed it until President James Polk made a statement to Congress on December 5, 1848. The discovery, he declared, was a fact. Within days “gold fever” descended on the country.\n\nThe news was telegraphed to every city and to every town. Hundreds of thousands of people, almost all of them men, began to prepare for the epic journey west. They sold possessions, mortgaged farms, borrowed money, and banded together with others from their towns to form joint stock companies. They said their goodbyes and streamed west — thousands of young adventurers willing to take a chance on gold: a year of pain in return for a lifetime of riches. They were called Forty-Niners because they left home in 1849. When they would return was another matter entirely.\n\nBy early 1849, gold fever was an epidemic. By the end of 1850, Sutter’s grand empire had completely collapsed. Sutter did not have gold fever. He wanted an agricultural empire and refused to alter his vision. In the new California, he was simply in the way. The Forty-Niners trampled his crops and tore down his fort for the building materials. Disillusioned, he eventually left the state. The man who had had the best opportunity to capitalize on the discovery of gold never even tried.",
+        "preguntas": [
+            {
+                "pregunta": "A: I’m trying to figure out who the man in the black coat is. He seems to be overseeing all the accident scenario.\nB: Given the fact that he gives all the orders, he ___ the police chief.",
+                "opciones": [
+                    "can’t be",
+                    "should be",
+                    "might be"
+                ],
+                "correcta": 2,
+                "explicacion": "«Might be» expresa una deducción posible. «Can’t be» indicaría imposibilidad y «should be» una expectativa.",
+                "categoria": "Modales y condicionales",
+                "tema": "Modals"
+            },
+            {
+                "pregunta": "A: There’s something different about Bryan’s demeanour today; I can’t quite put my finger on it.\nB: He’s under ___ stress these days.",
+                "opciones": [
+                    "a great many",
+                    "a great deal of",
+                    "a great number of"
+                ],
+                "correcta": 1,
+                "explicacion": "«Stress» es incontable; con sustantivos incontables se usa «a great deal of».",
+                "categoria": "Pronombres, sustantivos y determinantes",
+                "tema": "Quantifiers"
+            },
+            {
+                "pregunta": "A: Was it difficult to find the house when you arrived in the city?\nB: Not really. We had ___ problem finding it.",
+                "opciones": [
+                    "no",
+                    "none",
+                    "any"
+                ],
+                "correcta": 0,
+                "explicacion": "«Have no problem + -ing» es la estructura correcta. «None» no acompaña a un sustantivo y «any» exigiría una negación.",
+                "categoria": "Pronombres, sustantivos y determinantes",
+                "tema": "Quantifiers"
+            },
+            {
+                "pregunta": "A: If you don’t mind me asking, what made you change your mind about your resignation?\nB: I ___ but I was offered a pay raise.",
+                "opciones": [
+                    "would resign",
+                    "was going to",
+                    "resigned"
+                ],
+                "correcta": 1,
+                "explicacion": "«Was going to» expresa una intención pasada que finalmente no se realizó.",
+                "categoria": "Tiempos verbales",
+                "tema": "Future: going to"
+            },
+            {
+                "pregunta": "A: What was the teacher’s feedback on the project?\nB: He said he ___ us more details tomorrow.",
+                "opciones": [
+                    "had given",
+                    "will give",
+                    "would give"
+                ],
+                "correcta": 2,
+                "explicacion": "En estilo indirecto, «will» cambia a «would»: «he said he would give us more details».",
+                "categoria": "Tiempos verbales",
+                "tema": "Reported speech"
+            },
+            {
+                "pregunta": "A: Where was your brother? Was he coming with you?\nB: He said he ___ to come because he was busy playing video games.",
+                "opciones": [
+                    "wouldn’t want",
+                    "wanted",
+                    "didn’t want"
+                ],
+                "correcta": 2,
+                "explicacion": "En estilo indirecto se mantiene el sentido negativo: «he said he didn’t want to come».",
+                "categoria": "Tiempos verbales",
+                "tema": "Reported speech"
+            },
+            {
+                "pregunta": "A: Travis was really annoyed with the boss today.\nB: Yes, I ___ he threatened ___ if the situation continues.",
+                "opciones": [
+                    "heard - to resign",
+                    "know - resigning",
+                    "caught - resign"
+                ],
+                "correcta": 0,
+                "explicacion": "«I heard (that) he threatened to resign»: «threaten» va seguido de infinitivo.",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Gerunds & Infinitives"
+            },
+            {
+                "pregunta": "A: I need you to respect my privacy and not enter my room.\nB: I just want ___ your computer. I promise ___ anything.",
+                "opciones": [
+                    "to use - not break",
+                    "using - not breaking",
+                    "to use - not to break"
+                ],
+                "correcta": 2,
+                "explicacion": "«Want» y «promise» van seguidos de infinitivo; la negación correcta es «not to break».",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Gerunds & Infinitives"
+            },
+            {
+                "pregunta": "A: Ted, darling, you look worried. What’s going on?\nB: We ___ so much money on our vacation. Now we’re struggling to pay the bills.",
+                "opciones": [
+                    "didn’t have to spend",
+                    "must not have spent",
+                    "shouldn’t have spent"
+                ],
+                "correcta": 2,
+                "explicacion": "«Shouldn’t have + participio» expresa arrepentimiento por algo que se hizo y no debía hacerse.",
+                "categoria": "Modales y condicionales",
+                "tema": "Modals"
+            },
+            {
+                "pregunta": "A: What happened? I thought you had that fancy dinner!\nB: We ___ get a table at the restaurant because we ___ a reservation.",
+                "opciones": [
+                    "didn’t - couldn’t take",
+                    "couldn’t - hadn’t made",
+                    "wouldn’t - haven’t made"
+                ],
+                "correcta": 1,
+                "explicacion": "«Couldn’t» expresa incapacidad en el pasado y «hadn’t made» es el pasado perfecto anterior a esa situación.",
+                "categoria": "Modales y condicionales",
+                "tema": "Modals"
+            },
+            {
+                "pregunta": "A: We should make the most of the evening. Feel like going out for a bit?\nB: My mom warned me ___ at night, fearing for my safety.",
+                "opciones": [
+                    "not to go out",
+                    "going out",
+                    "not going out"
+                ],
+                "correcta": 0,
+                "explicacion": "«Warn somebody not to do something»: verbo + objeto + infinitivo negativo.",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Gerunds & Infinitives"
+            },
+            {
+                "pregunta": "A: How did the prisoners escape from the building?\nB: They escaped ___ an underground tunnel.",
+                "opciones": [
+                    "when digging",
+                    "by digging",
+                    "with digging"
+                ],
+                "correcta": 1,
+                "explicacion": "«By + gerundio» indica el medio o método utilizado para lograr algo.",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Gerunds & Infinitives"
+            },
+            {
+                "pregunta": "A: Does your dad let you ___ the car? He seems to be quite demanding.\nB: Yes, but only around the neighborhood.",
+                "opciones": [
+                    "to drive",
+                    "driving",
+                    "drive"
+                ],
+                "correcta": 2,
+                "explicacion": "«Let somebody do something»: después de «let» se usa el verbo sin «to».",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Gerunds & Infinitives"
+            },
+            {
+                "pregunta": "A: I hate Mr. Grills. He’s making me ___ his car every week.\nB: Why don’t you report him to the principal?",
+                "opciones": [
+                    "cleaning",
+                    "to clean",
+                    "clean"
+                ],
+                "correcta": 2,
+                "explicacion": "«Make somebody do something»: después de «make» se usa el verbo sin «to».",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Gerunds & Infinitives"
+            },
+            {
+                "pregunta": "A: We need the final version of the report. What is its current status?\nB: It is ___ as we speak.",
+                "opciones": [
+                    "being written",
+                    "being wrote",
+                    "being writing"
+                ],
+                "correcta": 0,
+                "explicacion": "Voz pasiva en presente continuo: «is being + participio».",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Passive voice"
+            },
+            {
+                "pregunta": "A: Teacher, when will we have the results of the exam?\nB: Results ___ online tomorrow at noon.",
+                "opciones": [
+                    "will be posted",
+                    "will post",
+                    "are posting"
+                ],
+                "correcta": 0,
+                "explicacion": "Voz pasiva en futuro: «will be + participio».",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Passive voice"
+            },
+            {
+                "pregunta": "A: What do you think about global warming?\nB: I think more environmentally friendly policies ___.",
+                "opciones": [
+                    "should do",
+                    "should we do",
+                    "should be done"
+                ],
+                "correcta": 2,
+                "explicacion": "Voz pasiva con modal: «should be + participio».",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Passive voice"
+            },
+            {
+                "pregunta": "A: Who are those guys over there?\nB: They’re the new neighbors ___.",
+                "opciones": [
+                    "about who told you",
+                    "that I told you about",
+                    "who I told you"
+                ],
+                "correcta": 1,
+                "explicacion": "«The new neighbors that I told you about»: «that» es el objeto de la relativa y «about» se mantiene al final.",
+                "categoria": "Oración y conectores",
+                "tema": "Relative clauses"
+            },
+            {
+                "pregunta": "A: That’s Felix, the guy ___ got admitted into Harvard.\nB: She must be very smart. And rich.",
+                "opciones": [
+                    "whose daughter",
+                    "his daughter",
+                    "who his daughter"
+                ],
+                "correcta": 0,
+                "explicacion": "«The guy whose daughter...»: «whose» indica posesión.",
+                "categoria": "Oración y conectores",
+                "tema": "Relative clauses"
+            },
+            {
+                "pregunta": "A: ___ we play as a team, we won’t win.\nB: The team knows this is our last chance. So they will do their best!",
+                "opciones": [
+                    "As long as",
+                    "Unless",
+                    "Since"
+                ],
+                "correcta": 1,
+                "explicacion": "«Unless» significa «a menos que» y va seguido de presente simple para hablar del futuro.",
+                "categoria": "Oración y conectores",
+                "tema": "Linking words & Future clauses"
+            },
+            {
+                "pregunta": "A: If I ___ the coach, I ___ the younger players more of a chance.\nB: That’s exactly what we need.",
+                "opciones": [
+                    "were - would give",
+                    "am - could give",
+                    "would be - gave"
+                ],
+                "correcta": 0,
+                "explicacion": "Segundo condicional: «if + pasado simple, would + verbo». Con «I» se usa «were».",
+                "categoria": "Modales y condicionales",
+                "tema": "Conditionals"
+            },
+            {
+                "pregunta": "A: Is there something you regret about your life?\nB: Well, if I ___ more self-confident, I ___ an actor or singer.",
+                "opciones": [
+                    "had been - would have become",
+                    "were more - have became",
+                    "was more - will become"
+                ],
+                "correcta": 0,
+                "explicacion": "Tercer condicional: «if + past perfect, would have + participio».",
+                "categoria": "Modales y condicionales",
+                "tema": "Conditionals"
+            },
+            {
+                "pregunta": "A: The teacher told me you were late for class again. What happened?\nB: Well, I ___ late if you ___ the alarm clock like I asked you.",
+                "opciones": [
+                    "would have been - didn’t set",
+                    "wouldn’t have been - had set",
+                    "hadn’t been - would have set"
+                ],
+                "correcta": 1,
+                "explicacion": "Tercer condicional: «wouldn’t have been» y «had set» describen una situación pasada hipotética.",
+                "categoria": "Modales y condicionales",
+                "tema": "Conditionals"
+            },
+            {
+                "pregunta": "A: I don’t know how to break up with Angela. I don’t want to hurt her feelings.\nB: If I ___ you, I ___ completely honest about it.",
+                "opciones": [
+                    "was - will be",
+                    "am - would be",
+                    "were - would be"
+                ],
+                "correcta": 2,
+                "explicacion": "«If I were you, I would...» es la estructura fija para dar consejos.",
+                "categoria": "Modales y condicionales",
+                "tema": "Conditionals"
+            },
+            {
+                "pregunta": "A: Could you tell me ___ her?\nB: We met at a café, outside of town.",
+                "opciones": [
+                    "where you meet",
+                    "where did you meet",
+                    "where you met"
+                ],
+                "correcta": 2,
+                "explicacion": "Pregunta indirecta: no se invierte el orden y el verbo va en pasado: «where you met».",
+                "categoria": "Tiempos verbales",
+                "tema": "Reported speech"
+            },
+            {
+                "pregunta": "A: What happened to Marge?\nB: ___ feeling tired, she finished the marathon.",
+                "opciones": [
+                    "Despite",
+                    "Although",
+                    "In spite"
+                ],
+                "correcta": 0,
+                "explicacion": "«Despite + gerundio» expresa contraste; «although» necesitaría una oración con sujeto y verbo.",
+                "categoria": "Oración y conectores",
+                "tema": "Linking words"
+            },
+            {
+                "pregunta": "A: How did you go back home? Did you drive?\nB: No, we decided to take a cab because we ___ the car at home.",
+                "opciones": [
+                    "left",
+                    "would leave",
+                    "had left"
+                ],
+                "correcta": 2,
+                "explicacion": "«Had left» (pasado perfecto) indica que la acción de dejar el coche ocurrió antes de tomar el taxi.",
+                "categoria": "Tiempos verbales",
+                "tema": "Past perfect"
+            },
+            {
+                "pregunta": "A: Do you have any idea ___?\nB: I’m not sure. I think he’s 20 or 21.",
+                "opciones": [
+                    "what age is he",
+                    "how old he is",
+                    "how old is he"
+                ],
+                "correcta": 1,
+                "explicacion": "Pregunta indirecta: «how old he is», sin inversión del sujeto y el verbo.",
+                "categoria": "Oración y conectores",
+                "tema": "Embedded questions"
+            },
+            {
+                "pregunta": "A: I was thinking about travelling to Disney World.\nB: It’s amazing! I ___ there 3 times and it was incredible!",
+                "opciones": [
+                    "used to go",
+                    "would be",
+                    "’ve been"
+                ],
+                "correcta": 2,
+                "explicacion": "«I’ve been there» usa el present perfect para experiencias; encaja con «three times».",
+                "categoria": "Tiempos verbales",
+                "tema": "Present Perfect"
+            },
+            {
+                "pregunta": "A: I saw on the news that they have found the missing girl.\nB: Yes, they ___ for her for weeks and they finally found her.",
+                "opciones": [
+                    "are looking",
+                    "had been looking",
+                    "have looked"
+                ],
+                "correcta": 1,
+                "explicacion": "«Had been looking» (past perfect continuous) indica una acción prolongada anterior al hallazgo.",
+                "categoria": "Tiempos verbales",
+                "tema": "Past Perfect Continuous"
+            },
+            {
+                "pregunta": "A: I see you have lots of Lady Gaga’s posters on your wall.\nB: I’m a big fan. Her new album is ___ next week and I’ll be the first to get it!",
+                "opciones": [
+                    "able to afford",
+                    "getting a refund",
+                    "coming out"
+                ],
+                "correcta": 2,
+                "explicacion": "«Come out» significa lanzarse (un álbum, una película, etc.).",
+                "categoria": "Léxico",
+                "tema": "Vocabulary & Collocations"
+            },
+            {
+                "pregunta": "A: I purchased this alarm clock, but it isn’t working.\nB: Why don’t you ___ and ask for another one?",
+                "opciones": [
+                    "take it back",
+                    "got a guarantee",
+                    "look for a bargain"
+                ],
+                "correcta": 0,
+                "explicacion": "«Take something back» significa devolver algo a la tienda.",
+                "categoria": "Léxico",
+                "tema": "Shopping"
+            },
+            {
+                "pregunta": "A: Look at these socks. Five pairs for the price of three. Not bad, huh?\nB: That sounds like ___ , doesn’t it?",
+                "opciones": [
+                    "good value for money",
+                    "looking for a bargain",
+                    "a reasonably priced"
+                ],
+                "correcta": 0,
+                "explicacion": "«Good value for money» significa que algo vale la pena por su precio.",
+                "categoria": "Léxico",
+                "tema": "Shopping"
+            },
+            {
+                "pregunta": "A: I’ve had this TV for 6 months and now it won’t turn on.\nB: Does it ___? If so, you should use it to get it fixed.",
+                "opciones": [
+                    "have a guarantee",
+                    "have good value",
+                    "reasonably priced"
+                ],
+                "correcta": 0,
+                "explicacion": "«Have a guarantee» significa tener garantía.",
+                "categoria": "Léxico",
+                "tema": "Shopping"
+            },
+            {
+                "pregunta": "A: Does your family enjoy TV streaming services like Netflix?\nB: Not really. My mom just watches those American ___ that she loves so much.",
+                "opciones": [
+                    "news",
+                    "novels",
+                    "reality shows"
+                ],
+                "correcta": 2,
+                "explicacion": "«Reality shows» son programas de telerrealidad, típicos de la televisión estadounidense.",
+                "categoria": "Léxico",
+                "tema": "TV & Entertainment"
+            },
+            {
+                "pregunta": "A: Have you seen the film ‘A Beautiful Mind’ with Russell Crowe?\nB: Oh, yeah. I think it is ___ the life of a famous mathematician, John Nash.",
+                "opciones": [
+                    "based of",
+                    "based on",
+                    "based in"
+                ],
+                "correcta": 1,
+                "explicacion": "«Based on» es la colocación correcta: basado en.",
+                "categoria": "Léxico",
+                "tema": "Films"
+            },
+            {
+                "pregunta": "A: How many countries participate in this year’s Olympic Games?\nB: They say there are ___ from over 45 different countries.",
+                "opciones": [
+                    "competitors",
+                    "competence",
+                    "competition"
+                ],
+                "correcta": 0,
+                "explicacion": "«Competitors» son los participantes o competidores.",
+                "categoria": "Léxico",
+                "tema": "Sports & Competitions"
+            },
+            {
+                "pregunta": "A: I’d love to practice tennis again.\nB: You can still do it. There’s a new tennis ___ near here.",
+                "opciones": [
+                    "lawn",
+                    "field",
+                    "court"
+                ],
+                "correcta": 2,
+                "explicacion": "«Tennis court» es la colocación correcta para la cancha de tenis.",
+                "categoria": "Léxico",
+                "tema": "Sports & Competitions"
+            },
+            {
+                "pregunta": "A: You must be happy. I heard your team won the match.\nB: Yes. We ___ them 3 to 1.",
+                "opciones": [
+                    "won",
+                    "beat",
+                    "earned"
+                ],
+                "correcta": 1,
+                "explicacion": "«Beat somebody + marcador» se usa para vencer a un rival.",
+                "categoria": "Léxico",
+                "tema": "Sports & Competitions"
+            },
+            {
+                "pregunta": "A: Look at those runners go. Impressive!\nB: They’re ___ for the gold medal in this category.",
+                "opciones": [
+                    "running",
+                    "competing",
+                    "participating"
+                ],
+                "correcta": 1,
+                "explicacion": "«Compete for a medal» es la colocación correcta.",
+                "categoria": "Léxico",
+                "tema": "Sports & Competitions"
+            },
+            {
+                "pregunta": "In paragraph 2, the writer implies that...",
+                "opciones": [
+                    "California was larger than San Francisco",
+                    "Sutter had his own private empire",
+                    "California had a small population"
+                ],
+                "correcta": 2,
+                "explicacion": "El texto dice que California era un lugar remoto que pocos americanos habían visto y que San Francisco tenía solo unos cientos de habitantes: implica una población pequeña.",
+                "categoria": "Comprensión lectora",
+                "tema": "Inference"
+            },
+            {
+                "pregunta": "In paragraph 2, the word ‘trickling’ is closest in meaning to...",
+                "opciones": [
+                    "leaking profusely",
+                    "dropping completely",
+                    "arriving little by little"
+                ],
+                "correcta": 2,
+                "explicacion": "«Trickling» significa llegar poco a poco, en pequeñas cantidades.",
+                "categoria": "Comprensión lectora",
+                "tema": "Vocabulary in context"
+            },
+            {
+                "pregunta": "Based on the information from the text, which word best describes John Sutter?",
+                "opciones": [
+                    "naive",
+                    "visionary",
+                    "tyrant"
+                ],
+                "correcta": 1,
+                "explicacion": "Sutter tenía una visión propia —un imperio agrícola— y se negó a cambiarla; por eso se le describe como visionario.",
+                "categoria": "Comprensión lectora",
+                "tema": "Character analysis"
+            },
+            {
+                "pregunta": "The text tells us that James Marshall...",
+                "opciones": [
+                    "wrote a book",
+                    "went to San Francisco looking for gold",
+                    "worked for Sutter"
+                ],
+                "correcta": 2,
+                "explicacion": "Marshall fue enviado por Sutter a construir un aserradero, así que trabajaba para él.",
+                "categoria": "Comprensión lectora",
+                "tema": "Detail"
+            },
+            {
+                "pregunta": "According to the text, which of the following statements is NOT TRUE?",
+                "opciones": [
+                    "Americans went to California because they wanted to work for Sutter",
+                    "James Marshall discovered gold in the American River",
+                    "Sutter managed to obtain many farm animals and employees"
+                ],
+                "correcta": 0,
+                "explicacion": "Los estadounidenses fueron a California atraídos por el oro, no para trabajar para Sutter.",
+                "categoria": "Comprensión lectora",
+                "tema": "True/False"
+            },
+            {
+                "pregunta": "After President James Polk’s statement to Congress...",
+                "opciones": [
+                    "people were still skeptical about the news",
+                    "people started whispering about gold in the West",
+                    "there was a mass migration to the East of the country"
+                ],
+                "correcta": 1,
+                "explicacion": "El texto indica que los rumores sobre el oro circulaban y que, tras la confirmación de Polk, la «fiebre del oro» se extendió por el país.",
+                "categoria": "Comprensión lectora",
+                "tema": "Detail"
+            },
+            {
+                "pregunta": "Which of the following statements is TRUE?",
+                "opciones": [
+                    "President Polk confirmed that he had discovered gold in the West",
+                    "People who moved West looking for gold took their families and possessions with them",
+                    "Most of the people who moved West were young males"
+                ],
+                "correcta": 2,
+                "explicacion": "El texto dice que casi todos eran hombres y miles eran jóvenes aventureros: la mayoría eran varones jóvenes.",
+                "categoria": "Comprensión lectora",
+                "tema": "True/False"
+            },
+            {
+                "pregunta": "The people who moved to California looking for gold...",
+                "opciones": [
+                    "knew it was going to be difficult to be successful",
+                    "travelled mostly alone",
+                    "knew when they were going to return"
+                ],
+                "correcta": 0,
+                "explicacion": "El texto dice que estaban dispuestos a asumir el riesgo («take a chance») y que no sabían cuándo regresarían.",
+                "categoria": "Comprensión lectora",
+                "tema": "Inference"
+            },
+            {
+                "pregunta": "Sutter’s empire collapsed because...",
+                "opciones": [
+                    "he lacked ambition",
+                    "his workers got gold fever",
+                    "he was seen as an obstacle by the Forty-Niners"
+                ],
+                "correcta": 2,
+                "explicacion": "Sutter estorbaba a los Forty-Niners, que destruyeron sus cultivos y su fuerte; por eso su imperio colapsó.",
+                "categoria": "Comprensión lectora",
+                "tema": "Cause & effect"
+            },
+            {
+                "pregunta": "After reading the text, one can say that John Sutter...",
+                "opciones": [
+                    "tried to take advantage of the gold they discovered but failed",
+                    "was a man of principles",
+                    "suffered from depression"
+                ],
+                "correcta": 1,
+                "explicacion": "Sutter se mantuvo fiel a su visión agrícola y nunca intentó aprovechar el oro: era un hombre de principios.",
+                "categoria": "Comprensión lectora",
+                "tema": "Inference"
+            }
+        ]
     }
 };
