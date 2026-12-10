@@ -384,6 +384,22 @@
             border-color: var(--no)
         }
 
+        .item .act {
+            font: inherit;
+            line-height: 1;
+            color: var(--mut);
+            background: transparent;
+            border: 1px solid var(--bd);
+            border-radius: 6px;
+            padding: 5px 8px;
+            cursor: pointer
+        }
+
+        .item .act:hover {
+            color: var(--ac);
+            border-color: var(--ac)
+        }
+
         .hide {
             display: none
         }
@@ -434,6 +450,7 @@
                 <button class="btn" id="exportHist">Exportar JSON</button>
                 <button class="btn" id="clearHist">Borrar historial</button>
             </div>
+            <p class="sub">Cada resultado guarda el examen completo: tus respuestas, las correctas, las explicaciones y el resumen de temas a reforzar. Usa «JSON» para exportar un solo examen.</p>
         </section>
     </main>
 
@@ -462,7 +479,18 @@
             } catch (e) { return []; }
         }
         function writeResults(list) {
-            try { localStorage.setItem(STORE_RES, JSON.stringify(list.slice(0, 200))); } catch (e) { }
+            try {
+                let out = list.slice(0, 200);
+                let text = JSON.stringify(out);
+                // localStorage suele limitar a ~5 MB: quitamos los más antiguos si hace falta.
+                while (text.length > 4000000 && out.length > 1) {
+                    out = out.slice(0, Math.max(1, out.length - 10));
+                    text = JSON.stringify(out);
+                }
+                localStorage.setItem(STORE_RES, text);
+            } catch (e) {
+                try { localStorage.setItem(STORE_RES, JSON.stringify(list.slice(0, 1))); } catch (e2) { }
+            }
         }
         function saveResult(entry) {
             const list = readResults();
@@ -512,21 +540,46 @@
                 const strong = document.createElement("strong");
                 strong.textContent = r.titulo || "Examen";
                 const small = document.createElement("small");
-                small.textContent = (r.archivo ? r.archivo + " · " : "") + fmtDate(r.fecha);
+                let meta = (r.archivo ? r.archivo + " · " : "") + fmtDate(r.fecha);
+                const weak = r.resumen && Array.isArray(r.resumen.temasAReforzar)
+                    ? r.resumen.temasAReforzar
+                    : [];
+                if (weak.length) meta += " · Reforzar: " + weak.map(t => t.name).join(", ");
+                small.textContent = meta;
                 info.append(strong, small);
                 const right = document.createElement("span");
                 right.className = "open";
                 right.textContent = r.aciertos + "/" + r.total + " · " + r.pct + "%";
+                const actions = document.createElement("span");
+                actions.style.display = "flex";
+                actions.style.gap = "6px";
+                const exp = document.createElement("button");
+                exp.className = "act";
+                exp.textContent = "JSON";
+                exp.title = "Exportar este examen";
+                exp.onclick = () => downloadResult(r);
                 const del = document.createElement("button");
                 del.className = "del";
                 del.textContent = "✕";
                 del.title = "Eliminar este resultado";
                 del.onclick = () => removeResult(r.id);
-                row.append(info, right, del);
+                actions.append(exp, del);
+                row.append(info, right, actions);
                 box.appendChild(row);
             });
             $("exportHist").disabled = !list.length;
             $("clearHist").disabled = !list.length;
+        }
+        function downloadResult(result) {
+            const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            const titulo = result.titulo || "resultado";
+            const fecha = fmtFileDate(result.fecha) || fmtFileDate(new Date());
+            const id = String(result.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 8);
+            a.download = safeFilePart(titulo) + "_" + fecha + (id ? "_" + id : "") + ".json";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         }
         function openDB() {
             return new Promise((resolve, reject) => {
@@ -860,6 +913,12 @@
                 })).sort((a, b) => a.pct - b.pct || b.total - a.total)
             })).sort((a, b) => a.pct - b.pct || b.total - a.total);
         }
+        function weakTopics(stats) {
+            const flat = [];
+            stats.forEach(c => c.temas.forEach(t => flat.push(t)));
+            flat.sort((a, b) => a.pct - b.pct || b.total - a.total);
+            return flat.filter(t => t.pct < 100).slice(0, 3);
+        }
         function finish() {
             const n = exam.preguntas.length, pct = Math.round(score / n * 100);
             const r = $("res"); r.textContent = "";
@@ -867,6 +926,7 @@
             const pctLine = document.createElement("span"); pctLine.textContent = pct + "% de aciertos";
             r.append(scoreLine, pctLine);
             const stats = buildStats();
+            const weak = weakTopics(stats);
             if (stats.length) {
                 const box = document.createElement("div"); box.className = "stats";
                 const h = document.createElement("h2"); h.textContent = "Por categoría";
@@ -897,10 +957,6 @@
                     row.append(top, bar, subs);
                     box.appendChild(row);
                 });
-                const flat = [];
-                stats.forEach(c => c.temas.forEach(t => flat.push(t)));
-                flat.sort((a, b) => a.pct - b.pct || b.total - a.total);
-                const weak = flat.filter(t => t.pct < 100).slice(0, 3);
                 if (weak.length) {
                     const weakTitle = document.createElement("h2");
                     weakTitle.textContent = "Temas a reforzar";
@@ -912,15 +968,54 @@
                 r.appendChild(box);
             }
             r.classList.remove("hide");
-            saveResult({
+            const detalle = exam.preguntas.map((q, i) => {
+                const marcada = picks[i];
+                return {
+                    numero: i + 1,
+                    pregunta: q.pregunta,
+                    opciones: q.opciones.slice(),
+                    marcada: marcada >= 0 ? marcada : null,
+                    marcadaLetra: marcada >= 0 ? "abcdefghij"[marcada] : null,
+                    marcadaTexto: marcada >= 0 ? q.opciones[marcada] : null,
+                    correcta: q.c,
+                    correctaLetra: "abcdefghij"[q.c],
+                    correctaTexto: q.opciones[q.c],
+                    acierto: marcada === q.c,
+                    explicacion: q.explicacion || "",
+                    categoria: q.categoria || "General",
+                    tema: q.tema || "General"
+                };
+            });
+            const resultEntry = {
+                version: 2,
                 id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
                 titulo: exam.titulo,
                 archivo: examKey,
+                lectura: exam.lectura || "",
+                tituloLectura: exam.tituloLectura || "",
                 aciertos: score,
                 total: n,
                 pct: pct,
-                fecha: new Date().toISOString()
-            });
+                fecha: new Date().toISOString(),
+                preguntas: detalle,
+                resumen: {
+                    aciertos: score,
+                    total: n,
+                    pct: pct,
+                    porCategoria: stats,
+                    mejorCategoria: stats.length > 1 ? stats[stats.length - 1] : null,
+                    categoriaAReforzar: stats.length > 1 ? stats[0] : null,
+                    temasAReforzar: weak
+                }
+            };
+            saveResult(resultEntry);
+            const downloadRow = document.createElement("p");
+            const downloadBtn = document.createElement("button");
+            downloadBtn.className = "btn";
+            downloadBtn.textContent = "Descargar JSON de este examen";
+            downloadBtn.onclick = () => downloadResult(resultEntry);
+            downloadRow.appendChild(downloadBtn);
+            r.appendChild(downloadRow);
             r.scrollIntoView({ behavior: "smooth", block: "center" });
         }
         function start(text, key) {
