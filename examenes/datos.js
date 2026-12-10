@@ -1529,5 +1529,372 @@ window.EXAMENES = {
                 "tema": "Inference"
             }
         ]
+    },
+    "6. simulacro corto catolica.json": {
+        "titulo": "Simulacro corto tipo Católica – Inglés (30 preguntas)",
+        "tituloLectura": "THE GARDEN ABOVE THE CITY – Texto de lectura",
+        "lectura": "THE GARDEN ABOVE THE CITY\n\nWhen Clara Rojas moved into a small apartment in Lima, she missed the green hills of her hometown. Her building had a flat roof that nobody used, and from her window she could see only concrete and traffic. One morning, she decided to change that.\n\nAt first, Clara had no idea how to grow vegetables in pots. She watched videos, read articles and asked an old neighbour for advice. The first months were difficult: the sun was strong, the water was heavy to carry, and insects attacked her lettuce. She almost gave up, but her neighbour, Don Miguel, encouraged her to continue. “A garden is like a friendship,” he said. “It needs time and attention.”\n\nSlowly, the roof began to change. Clara planted tomatoes, herbs and peppers. She collected rainwater in buckets and used vegetable waste to make compost. Soon, other neighbours offered to help. A young couple built wooden boxes, a retired teacher painted signs, and the children in the building became responsible for watering the plants after school.\n\nTwo years later, the roof is a small green paradise. The neighbours share the harvest every Saturday, and they have started a cooking club with the vegetables they grow. The garden has not only provided fresh food; it has also brought people together. Clara says she now knows everyone in the building, something she never imagined when she moved in.\n\nThe project has attracted attention from other buildings in the area. Clara hopes to help them create their own gardens. “You don’t need a big space,” she says. “You just need patience, a few friends and a little sunlight.”",
+        "preguntas": [
+            {
+                "pregunta": "A: What ___ these days? I hardly see you at the club.\nB: I’m taking an intensive English course.",
+                "opciones": [
+                    "do you do",
+                    "are you doing",
+                    "you do"
+                ],
+                "correcta": 1,
+                "explicacion": "La expresión «these days» describe una situación temporal, por eso se usa el presente continuo: «What are you doing these days?».",
+                "categoria": "Tiempos verbales",
+                "tema": "Present simple vs. present continuous"
+            },
+            {
+                "pregunta": "A: How did you break your arm?\nB: I ___ football when I ___ and fell.",
+                "opciones": [
+                    "was playing – tripped",
+                    "played – was tripping",
+                    "played – tripped"
+                ],
+                "correcta": 0,
+                "explicacion": "El pasado continuo describe la acción en progreso («was playing») y el pasado simple la acción que la interrumpe («tripped»).",
+                "categoria": "Tiempos verbales",
+                "tema": "Past simple vs. past continuous"
+            },
+            {
+                "pregunta": "A: ___ you ever ___ sushi?\nB: Yes, I ___ it in Tokyo last year.",
+                "opciones": [
+                    "Have – eaten / tried",
+                    "Did – eat / have tried",
+                    "Have – ate / tried"
+                ],
+                "correcta": 0,
+                "explicacion": "«Ever» pide present perfect para experiencias; «last year» pide pasado simple. El participio de «eat» es «eaten».",
+                "categoria": "Tiempos verbales",
+                "tema": "Present perfect vs. past simple"
+            },
+            {
+                "pregunta": "A: You look exhausted.\nB: I ___ for the final exam since seven o’clock this morning.",
+                "opciones": [
+                    "have been studying",
+                    "studied",
+                    "had studied"
+                ],
+                "correcta": 0,
+                "explicacion": "El present perfect continuous expresa una acción que empezó en el pasado y continúa hasta ahora; «since» marca el inicio.",
+                "categoria": "Tiempos verbales",
+                "tema": "Present perfect continuous"
+            },
+            {
+                "pregunta": "A: Why did you buy all that wood?\nB: I ___ a bookshelf in my room.",
+                "opciones": [
+                    "am going to build",
+                    "will build",
+                    "build"
+                ],
+                "correcta": 0,
+                "explicacion": "«Going to» expresa un plan o intención ya decidida antes de hablar.",
+                "categoria": "Tiempos verbales",
+                "tema": "Future: going to"
+            },
+            {
+                "pregunta": "A: Can we meet at nine tomorrow?\nB: Sorry, by nine I ___ breakfast, and at that time I ___ to work.",
+                "opciones": [
+                    "will finish – will drive",
+                    "am finishing – drive",
+                    "will have finished – will be driving"
+                ],
+                "correcta": 2,
+                "explicacion": "«By nine» pide futuro perfecto (acción terminada antes de ese momento) y «at that time» pide futuro continuo (acción en progreso).",
+                "categoria": "Tiempos verbales",
+                "tema": "Future perfect & future continuous"
+            },
+            {
+                "pregunta": "A: Do you think the match will be cancelled?\nB: It’s ___, but we ___ play as soon as the rain stops.",
+                "opciones": [
+                    "probable – are going",
+                    "likely – will",
+                    "unlikely – won’t"
+                ],
+                "correcta": 1,
+                "explicacion": "«Likely» expresa probabilidad futura. Tras «as soon as» se usa presente simple para hablar del futuro, y la oración principal lleva «will».",
+                "categoria": "Oración y conectores",
+                "tema": "Future time clauses & probability"
+            },
+            {
+                "pregunta": "A: Is this pen ___? I found it on my desk.\nB: No, it isn’t ___. Maybe it’s Ana’s; she was looking for ___.",
+                "opciones": [
+                    "your – my – her",
+                    "yours – my – hers",
+                    "yours – mine – hers"
+                ],
+                "correcta": 2,
+                "explicacion": "Se necesitan pronombres posesivos: «yours», «mine» y «hers». «My» y «her» son adjetivos posesivos y deben ir antes de un sustantivo.",
+                "categoria": "Pronombres, sustantivos y determinantes",
+                "tema": "Pronouns & possessives"
+            },
+            {
+                "pregunta": "A: What did you think of the film?\nB: It’s ___ film I’ve seen this year, but the book is ___ than the film.",
+                "opciones": [
+                    "the most interesting – more exciting",
+                    "most interesting – exciting",
+                    "the more interesting – more excited"
+                ],
+                "correcta": 0,
+                "explicacion": "El superlativo de un adjetivo largo es «the most interesting»; el comparativo es «more exciting». «Excited» describe cómo se siente una persona.",
+                "categoria": "Adjetivos y adverbios",
+                "tema": "Comparatives & superlatives"
+            },
+            {
+                "pregunta": "A: ___ any milk in the fridge?\nB: Yes, but there are only ___ eggs, so we can’t make an omelette.",
+                "opciones": [
+                    "Are there – a little",
+                    "Is there – a little",
+                    "Is there – a few"
+                ],
+                "correcta": 2,
+                "explicacion": "«Milk» es incontable y concuerda con «is there»; «eggs» es contable plural y pide «a few». «A little» se usa con incontables.",
+                "categoria": "Pronombres, sustantivos y determinantes",
+                "tema": "Quantifiers & there is/are"
+            },
+            {
+                "pregunta": "A: Look at that man’s uniform. He ___ be a pilot.\nB: He is. And you ___ wear your seatbelt during the flight.",
+                "opciones": [
+                    "might – must",
+                    "must – can",
+                    "can’t – should"
+                ],
+                "correcta": 0,
+                "explicacion": "«Might» expresa una deducción posible y «must» expresa obligación. «Can’t» indicaría imposibilidad.",
+                "categoria": "Modales y condicionales",
+                "tema": "Modals: deduction & obligation"
+            },
+            {
+                "pregunta": "A: I failed the exam again.\nB: You ___ more attention in class. The teacher warned you.",
+                "opciones": [
+                    "should have paid",
+                    "should pay",
+                    "must have paid"
+                ],
+                "correcta": 0,
+                "explicacion": "«Should have + participio» expresa arrepentimiento o crítica por algo que no se hizo en el pasado.",
+                "categoria": "Modales y condicionales",
+                "tema": "Modals in the past"
+            },
+            {
+                "pregunta": "A: I’d like to travel around Europe, but I don’t have enough money.\nB: If I ___ you, I ___ a part-time job and save.",
+                "opciones": [
+                    "were – would get",
+                    "was – will get",
+                    "am – would get"
+                ],
+                "correcta": 0,
+                "explicacion": "Segundo condicional: «If + pasado simple, would + verbo». Para dar consejos se usa la estructura fija «If I were you».",
+                "categoria": "Modales y condicionales",
+                "tema": "Second conditional"
+            },
+            {
+                "pregunta": "A: I missed the last bus yesterday.\nB: If you ___ earlier, you ___ it.",
+                "opciones": [
+                    "left – would catch",
+                    "had left – would have caught",
+                    "have left – will catch"
+                ],
+                "correcta": 1,
+                "explicacion": "Tercer condicional: «If + past perfect, would have + participio» para hablar de una situación pasada que no ocurrió.",
+                "categoria": "Modales y condicionales",
+                "tema": "Third conditional"
+            },
+            {
+                "pregunta": "A: I’m thinking about ___ a new hobby.\nB: You should decide ___ photography. You’ve always liked it.",
+                "opciones": [
+                    "to take up – taking up",
+                    "taking up – take up",
+                    "taking up – to take up"
+                ],
+                "correcta": 2,
+                "explicacion": "«Think about» va seguido de gerundio, mientras que «decide» va seguido de infinitivo con «to».",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Gerunds & infinitives"
+            },
+            {
+                "pregunta": "A: Where is the report?\nB: It ___ by the manager at the moment. You’ll have it this afternoon.",
+                "opciones": [
+                    "is being checked",
+                    "is checking",
+                    "has checked"
+                ],
+                "correcta": 0,
+                "explicacion": "Voz pasiva en presente continuo: «is being + participio». El informe está siendo revisado ahora.",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Passive voice"
+            },
+            {
+                "pregunta": "A: Who’s the woman ___ car is parked outside?\nB: That’s my aunt. She’s the one ___ works at the hospital.",
+                "opciones": [
+                    "who – whose",
+                    "whose – who",
+                    "which – who"
+                ],
+                "correcta": 1,
+                "explicacion": "«Whose» indica posesión («whose car»), y «who» es el sujeto de la relativa cuando se habla de una persona.",
+                "categoria": "Oración y conectores",
+                "tema": "Relative clauses"
+            },
+            {
+                "pregunta": "A: What did the teacher tell you?\nB: She told us ___ quiet and that she ___ the results on Friday.",
+                "opciones": [
+                    "to keep – will announce",
+                    "keep – would announce",
+                    "to keep – would announce"
+                ],
+                "correcta": 2,
+                "explicacion": "«Tell somebody to do something» y, en estilo indirecto, «will» cambia a «would».",
+                "categoria": "Tiempos verbales",
+                "tema": "Reported speech"
+            },
+            {
+                "pregunta": "A: Your hair looks great. Did you cut it yourself?\nB: No, I ___ it ___ at the salon. I wish I ___ more time to do it myself, though.",
+                "opciones": [
+                    "have – cut – have",
+                    "had – cut – had",
+                    "had – cutting – had"
+                ],
+                "correcta": 1,
+                "explicacion": "El causativo es «have + objeto + participio»: «I had it cut». «I wish + pasado simple» expresa un deseo sobre el presente.",
+                "categoria": "Voz pasiva y verbos",
+                "tema": "Causatives & wishes"
+            },
+            {
+                "pregunta": "A: You used to live in Arequipa, ___?\nB: Yes, I did. I ___ there when I was a child.",
+                "opciones": [
+                    "don’t you – used to live",
+                    "didn’t you – was used to live",
+                    "didn’t you – used to live"
+                ],
+                "correcta": 2,
+                "explicacion": "«Used to» forma la question tag con «didn’t», y después de «used to» va el infinitivo sin «to»: «used to live».",
+                "categoria": "Tiempos verbales",
+                "tema": "Past habits & question tags"
+            },
+            {
+                "pregunta": "A: Did you accept the job offer?\nB: No, I decided to ___ it ___ because the salary was too low.",
+                "opciones": [
+                    "put – off",
+                    "turn – down",
+                    "give – up"
+                ],
+                "correcta": 1,
+                "explicacion": "«Turn down» significa rechazar una oferta. «Put off» es posponer y «give up» es rendirse o abandonar.",
+                "categoria": "Léxico",
+                "tema": "Multiword verbs"
+            },
+            {
+                "pregunta": "A: I don’t trust Mark with important tasks.\nB: Neither do I. He’s quite ___ and often arrives late.",
+                "opciones": [
+                    "impatient",
+                    "insensitive",
+                    "unreliable"
+                ],
+                "correcta": 2,
+                "explicacion": "«Unreliable» significa poco confiable; el prefijo «un-» aporta el sentido negativo a «reliable».",
+                "categoria": "Léxico",
+                "tema": "Adjectives with prefixes"
+            },
+            {
+                "pregunta": "A: What time does your flight leave?\nB: At 6:30, so I need to be at the airport two hours early to check in. I already have my ___.",
+                "opciones": [
+                    "passport control",
+                    "boarding pass",
+                    "luggage claim"
+                ],
+                "correcta": 1,
+                "explicacion": "«Boarding pass» es la tarjeta de embarque. «Passport control» y «luggage claim» son zonas del aeropuerto, no documentos.",
+                "categoria": "Léxico",
+                "tema": "Travel & compound nouns"
+            },
+            {
+                "pregunta": "A: I’ve had a ___ since yesterday, and it hurts when I swallow.\nB: You should see a doctor and get a prescription.",
+                "opciones": [
+                    "stomach ache",
+                    "broken arm",
+                    "sore throat"
+                ],
+                "correcta": 2,
+                "explicacion": "«Sore throat» es dolor de garganta, que coincide con la dificultad para tragar.",
+                "categoria": "Léxico",
+                "tema": "Health"
+            },
+            {
+                "pregunta": "A: I bought this jacket, but it’s too small. Can I get a ___ or exchange it?\nB: Of course. Do you have the receipt?",
+                "opciones": [
+                    "bargain",
+                    "refund",
+                    "receipt"
+                ],
+                "correcta": 1,
+                "explicacion": "«Get a refund» significa obtener el reembolso del dinero. «Bargain» es una ganga y «receipt» es el recibo.",
+                "categoria": "Léxico",
+                "tema": "Shopping & money"
+            },
+            {
+                "pregunta": "What is the text mainly about?",
+                "opciones": [
+                    "How a woman turned an unused roof into a community garden",
+                    "Why vegetables are expensive in Lima",
+                    "How to build a flat roof"
+                ],
+                "correcta": 0,
+                "explicacion": "El texto narra cómo Clara transformó la azotea de su edificio en un jardín comunitario.",
+                "categoria": "Comprensión lectora",
+                "tema": "Main idea"
+            },
+            {
+                "pregunta": "According to the text, why were the first months difficult?",
+                "opciones": [
+                    "Clara could not find any seeds",
+                    "The sun, the weight of the water and insects caused problems",
+                    "Her neighbours refused to help her"
+                ],
+                "correcta": 1,
+                "explicacion": "El segundo párrafo menciona el sol fuerte, el peso del agua y los insectos que atacaban la lechuga.",
+                "categoria": "Comprensión lectora",
+                "tema": "Detail"
+            },
+            {
+                "pregunta": "In paragraph 2, the phrase ‘gave up’ is closest in meaning to...",
+                "opciones": [
+                    "stopped trying",
+                    "moved to another city",
+                    "asked for money"
+                ],
+                "correcta": 0,
+                "explicacion": "«Give up» significa rendirse o dejar de intentar algo.",
+                "categoria": "Comprensión lectora",
+                "tema": "Vocabulary in context"
+            },
+            {
+                "pregunta": "What can be inferred about Don Miguel?",
+                "opciones": [
+                    "He was Clara’s brother",
+                    "He wanted to buy the building’s roof",
+                    "He had some experience or knowledge about gardening"
+                ],
+                "correcta": 2,
+                "explicacion": "Don Miguel le da consejos a Clara y usa una comparación sobre los jardines, lo que sugiere que sabe del tema.",
+                "categoria": "Comprensión lectora",
+                "tema": "Inference"
+            },
+            {
+                "pregunta": "Which statement is TRUE according to the text?",
+                "opciones": [
+                    "Clara sells the vegetables to make money",
+                    "The children in the building water the plants",
+                    "The neighbours eat together only once a year"
+                ],
+                "correcta": 1,
+                "explicacion": "El texto dice que los niños del edificio se encargan de regar las plantas después de clases.",
+                "categoria": "Comprensión lectora",
+                "tema": "True/False"
+            }
+        ]
     }
 };
